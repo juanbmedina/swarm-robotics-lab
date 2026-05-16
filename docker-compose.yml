@@ -1,0 +1,33 @@
+# ============================================================================
+#  Swarm Robotics Lab · Student configuration
+# ============================================================================
+#  Just put this file (and the README) in a folder, extract the course
+#  materials, and run:
+#      docker compose up
+# ============================================================================
+
+services:
+  argos:
+    # Pre-built image hosted on Docker Hub.
+    # Pinned to v1.0 so the experience stays consistent throughout the course.
+    build: .
+    image: juanpabmedina/argos-swarm-lab:v1.0
+    container_name: argos-swarm-lab
+
+    ports:
+      - "6080:6080"   # noVNC: open in browser → http://localhost:6080/vnc.html
+      - "5901:5901"   # Raw VNC (optional, for VNC desktop clients)
+
+    volumes:
+      # Course materials. Extract course_materials.tar.xz into ./course_materials/
+      # so that ./course_materials/swarm_robotics/ exists on your computer.
+      - ./course_materials/swarm_robotics:/home/student/swarm_robotics
+
+    environment:
+      - VNC_PASSWORD=swarmbot
+      - VNC_GEOMETRY=1440x900
+
+    # Shared memory size: helps software rendering of the simulator
+    shm_size: '512mb'
+
+    restart: unless-stopped

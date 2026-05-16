@@ -1,0 +1,12 @@
+#!/bin/bash
+# ============================================================================
+#  xstartup · arranca XFCE dentro de la sesión VNC
+# ============================================================================
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+
+# Carga recursos de X si existen
+[ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
+
+# Lanza el escritorio XFCE
+exec startxfce4
